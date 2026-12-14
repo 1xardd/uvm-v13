@@ -1,13 +1,24 @@
-"""Интерпретатор УВМ Варианта 13 (Этап 3)."""
+"""Интерпретатор УВМ Варианта 13."""
 
 import sys
 from src.isa import decode_command
 from src.memory import UvmMemory
 from src.constants import (
-    OP_LD, OP_RD, OP_WR, OP_ROR,
+    OP_LD, OP_ROR,
     CMD_SIZE_3, CMD_SIZE_5,
     REG_COUNT, MASK_OPCODE,
+    WORD_BITS, WORD_MASK,
 )
+
+
+def ror32(value: int, shift: int) -> int:
+    """Циклический сдвиг 32-битного числа вправо."""
+    value &= WORD_MASK
+    s = shift % WORD_BITS
+    if s == 0:
+        return value
+    res = (value >> s) | (value << (WORD_BITS - s))
+    return res & WORD_MASK
 
 
 def _cmd_size(opcode: int) -> int:
@@ -27,7 +38,10 @@ def _step(cmd: dict, regs: list, mem: UvmMemory) -> None:
     elif op == "wr":
         mem.data[cmd["B"]] = regs[cmd["C"]]
     elif op == "ror":
-        raise NotImplementedError("ROR: Этап 4")
+        res_ptr = regs[cmd["B"]]
+        op1_val = regs[cmd["C"]]
+        ptr2 = regs[cmd["D"]]
+        mem.data[res_ptr] = ror32(op1_val, mem.data[ptr2])
 
 
 def execute(raw: bytes, mem: UvmMemory) -> None:
