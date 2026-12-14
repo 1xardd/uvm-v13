@@ -1,0 +1,19 @@
+"""Константы УВМ Варианта 13."""
+
+OP_LD = 11
+OP_RD = 0
+OP_WR = 33
+OP_ROR = 29
+
+CMD_SIZE_3 = 3
+CMD_SIZE_5 = 5
+
+MAX_REG = 63
+MAX_CONST = 4095
+MAX_ADDR = (1 << 28) - 1
+
+WORD_BITS = 32
+WORD_MASK = (1 << WORD_BITS) - 1
+
+REG_COUNT = 64
+DEFAULT_MEM_SIZE = 1024
